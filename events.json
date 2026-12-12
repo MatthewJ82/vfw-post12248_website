@@ -19,61 +19,6 @@
   ],
   "events": [
     {
-      "date": "2026-09-30",
-      "endDate": "2026-10-04",
-      "title": "Calvert County Fair",
-      "time": "All Day Every Day",
-      "location": "Calvert County Fairgrounds, 140 Calvert Fair Dr. Prince Frederick, MD 20678",
-      "description": "Come see us at our booth."
-    },
-    {
-      "date": "2026-10-30",
-      "title": "American Legion Riders Roast Beef Fundraiser Dinner",
-      "time": "5:30-7:00 PM",
-      "location": "VFW / American Legion Post, 3330 Chesapeake Beach Rd",
-      "description": "Open to the public. Good food! Fair Price!",
-      "image": "images/events/2026-10-30-roast-beef-dinner.png"
-    },
-    {
-      "date": "2026-11-04",
-      "endDate": "2026-11-11",
-      "title": "Operation Green Light",
-      "time": "All Day Every Day",
-      "location": "Calvert County",
-      "description": "Calvert County Veterans Commission asks that you light up your homes or business with a green light in honor of our veterans."
-    },
-    {
-      "date": "2026-11-07",
-      "title": "Veteran's Day Pancake Breakfast",
-      "time": "8:00-11:00 AM",
-      "location": "St. Leonard Volunteer Fire Department, 200 Calvert Beach Rd",
-      "description": "All you can eat pancake breakfast. All veterans eat free, Everyone else: by donation ",
-      "image": "images/events/2026-11-07-pancake-breakfast.jpg"
-    },
-    {
-      "date": "2026-11-11",
-      "title": "Veterans Day",
-      "time": "10:00 AM",
-      "location": "Calvert County Courthouse, 175 Main Street Prince Frederick, MD 20678",
-      "description": "Join us in honoring the brave men and women who have served our country at Calvert County’s annual Veterans Day Ceremony. The event will take place on the Courthouse Greens in Prince Frederick. In the event of rain, the ceremony will be moved indoors to the Calvert County Circuit Courthouse. All are welcome to attend as we pay tribute to our veterans and their service to our nation."
-    },
-    {
-      "date": "2026-11-20",
-      "title": "American Legion Post 206 Beer Tasting",
-      "time": "12:00 PM-4:00 PM",
-      "location": "American Legion Post 206, 3330 Chesapeake Beach Rd",
-      "description": "Come out, enjoy some great beer, and Support Post 206!",
-      "image": "images/events/2026-11-20-post-206-beer-tasting.jpg"
-    },
-    {
-      "date": "2026-11-28",
-      "title": "American Legion Riders Toy Run",
-      "time": "10:00 AM",
-      "location": "American Legion Post 82, 6330 Crain Highway, La Plata, MD 20646",
-      "description": "Join American Legion Riders Chapter 82, and help make a child's christmas brighter! Registration is open from 9:00 AM - 9:45 AM. Kickstands up at 10:00 AM. $10 per participant. Bring a NEW, unwrapped toy.",
-      "image": "images/events/2026-11-28-alr-toy-run.jpg"
-    },
-    {
       "date": "2026-12-13",
       "title": "American Legion Post 206 Children's Christmas Party",
       "time": "1:00–3:00 PM",
@@ -94,8 +39,16 @@
       "endDate": "2027-03-04",
       "title": "2027 VFW Washington Conference",
       "time": "8:00 AM - Close",
-      "location": "Crystal Gateway Marriott, 1700 Richmond Highway, Arlington, VA 22202",
+      "location": "Milwaukee, Wisconsin. (Specific convention venue and hotel blocks have not yet been announced.",
       "description": "For nearly 75 years, the VFW's annual Washington Conference has provided an opportunity for VFW Department representatives from each state to personally lobby their respective lawmakers and watch as the VFW's current Commander-in-Chief testifies on Capitol Hill before a joint session of the House and Senate Veterans' Affairs Committees on behalf of veterans."
+    },
+    {
+      "date": "2027-07-31",
+      "endDate": "2027-08-04",
+      "title": "128th VFW National Convention",
+      "time": "8:00 AM - 8:00 PM Daily",
+      "location": "Crystal Gateway Marriott, 1700 Richmond Highway, Arlington, VA 22202",
+      "description": "Every year, thousands of VFW and Auxiliary delegates gather to represent the organization’s total membership of more than 1.3 million at the weeklong convention. While there, our mission is to approve new national priorities to guide our organization as we lobby Congress on issues important to the nation’s veterans, service members and their families."
     }
   ]
 }
