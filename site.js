@@ -177,6 +177,12 @@
     }).join('');
   }
 
+  // Each event gets an id like "event-2026-12-14-charlotte-hall-veterans-home-support-donation-drive"
+  // so the home page can link straight to it on the Events page.
+  function eventId(e) {
+    return 'event-' + e.date + '-' + String(e.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  }
+
   function render(list, target) {
     var limit = parseInt(target.getAttribute('data-events'), 10) || 0;
     var today = new Date(); today.setHours(0, 0, 0, 0);
@@ -204,11 +210,23 @@
       var meta = [];
       if (e.time) meta.push(e.time);
       if (e.location) meta.push(e.location);
-      return '<article class="event">' +
+      var id = eventId(e);
+      var title = limit ? '<a href="events.html#' + id + '">' + esc(e.title) + '</a>' : esc(e.title);
+      return '<article class="event"' + (limit ? '' : ' id="' + id + '"') + '>' +
         '<div class="date' + (end && end > d ? ' multi' : '') + '"><span class="m">' + monthLabel + '</span><span class="d">' + dayLabel + '</span></div>' +
-        '<div><h3>' + esc(e.title) + '</h3>' +
+        '<div><h3>' + title + '</h3>' +
         (meta.length ? '<div class="meta">' + esc(meta.join(' · ')) + '</div>' : '') +
-        (e.description ? '<p>' + esc(e.description) + '</p>' : '') +
+        (e.description ? '<p>' + esc(e.description).replace(/\n/g, '<br>') + '</p>' : '') + // \n in events.json = line break
+        // Optional list of locations: name, address (\n between lines) and hours; the address links to Google Maps.
+        (e.locations && e.locations.length && !limit ? '<div class="event-locs">' + e.locations.map(function (l) {
+          var addr = String(l.address || '');
+          var q = encodeURIComponent(((l.name ? l.name + ', ' : '') + addr).replace(/\n/g, ', '));
+          return '<div class="event-loc">' +
+            (l.name ? '<strong>' + esc(l.name) + '</strong>' : '') +
+            (addr ? '<a href="https://www.google.com/maps/search/?api=1&amp;query=' + q + '" target="_blank" rel="noopener">' + esc(addr).replace(/\n/g, '<br>') + '</a>' : '') +
+            (l.hours ? '<span class="hours">' + esc(l.hours).replace(/\n/g, '<br>') + '</span>' : '') +
+            '</div>';
+        }).join('') + '</div>' : '') +
         // Optional photo or flyer: shown on the Events page only (not the home page box). Click opens full size.
         (e.image && !limit ? '<a class="event-img" href="' + esc(e.image) + '" target="_blank" rel="noopener">' +
           '<img src="' + esc(e.image) + '" alt="' + esc(e.imageAlt || e.title) + '" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></a>' : '') +
@@ -223,6 +241,22 @@
       var all = (data.events || []).slice();
       recurring.forEach(function (r) { all = all.concat(expandRecurring(r)); });
       targets.forEach(function (t) { render(all, t); });
+      // Arrived from a home page link? Scroll to that event and highlight it briefly.
+      var hash = decodeURIComponent(location.hash.slice(1));
+      var hit = hash && document.getElementById(hash);
+      if (hit) {
+        var jump = function () { hit.scrollIntoView({ block: 'start' }); };
+        jump();
+        // Flyers above it can finish loading after the jump and push it down; jump again once they have.
+        document.querySelectorAll('.event-img img').forEach(function (img) {
+          if (!img.complete && img.compareDocumentPosition(hit) & Node.DOCUMENT_POSITION_FOLLOWING) {
+            img.loading = 'eager';
+            img.addEventListener('load', jump, { once: true });
+          }
+        });
+        hit.classList.add('event-highlight');
+        setTimeout(function () { hit.classList.remove('event-highlight'); }, 3000);
+      }
       scheduleTargets.forEach(function (t) { renderSchedule(recurring, t); });
     })
     .catch(function () {
