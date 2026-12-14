@@ -1,5 +1,5 @@
 {
-  "_howto": "events = one-time events. Add one entry per event. date is YYYY-MM-DD. For a multi-day event add endDate (YYYY-MM-DD); it stays listed until the end date passes. time, location and description are optional. image (optional) = a photo or flyer in the images/events folder, e.g. images/events/2027-01-15-fish-fry.jpg; it shows on the Events page and opens full size when clicked. Past events disappear automatically. Keep the commas between entries and no comma after the last one.",
+  "_howto": "events = one-time events. Add one entry per event. date is YYYY-MM-DD. For a multi-day event add endDate (YYYY-MM-DD); it stays listed until the end date passes. time, location and description are optional. In a description, type \\n where you want a line break. locations (optional) = a list of places, each with name, address (\\n between address lines) and hours; each address links to Google Maps automatically. image (optional) = a photo or flyer in the images/events folder, e.g. images/events/2027-01-15-fish-fry.jpg; it shows on the Events page and opens full size when clicked. Past events disappear automatically. Keep the commas between entries and no comma after the last one.",
   "_howto_recurring": "recurring = events that repeat automatically. every = a weekday for weekly events (\"Thursday\") or 1st/2nd/3rd/4th/last + weekday for monthly events (\"3rd Thursday\"). The next 3 months of dates are listed automatically (change with showMonths). Optional: skip = dates to leave out, e.g. [\"2026-12-17\"] for a cancelled meeting; start / end = first and last date (YYYY-MM-DD); schedule = custom wording for the Regular Schedule list; time, location, description, image work the same as one-time events.",
   "recurring": [
     {
@@ -30,9 +30,21 @@
       "date": "2026-12-14",
       "endDate": "2026-12-18",
       "title": "Charlotte Hall Veterans' Home Support Donation Drive",
-      "time": "12:00–9:00 PM",
-      "location": "American Legion Post 206, 3330 Chesapeake Beach Rd",
-      "description": "Drop off any item on the flyer for a veteran in need:\nAmerican Legion Post 206, 3330 Chesapeake Beach Rd, Chesapeake Beach: 12–9 PM, Mon–Sat\nElks Lodge 2650, 1015 Dares Beach Rd, Prince Frederick: 12–8 PM, Mon–Fri",
+      "time": "See drop-off hours below",
+      "location": "Post 206 (Chesapeake Beach) & Elks Lodge 2650 (Prince Frederick)",
+      "description": "Drop off any item on the flyer below for a veteran in need at either location.",
+      "locations": [
+        {
+          "name": "American Legion Stallings-Williams Post 206",
+          "address": "3330 Chesapeake Beach Rd\nChesapeake Beach, MD 20732",
+          "hours": "12–9 PM, Mon–Sat"
+        },
+        {
+          "name": "Elks Lodge 2650",
+          "address": "1015 Dares Beach Rd\nPrince Frederick, MD 20678",
+          "hours": "12–8 PM, Mon–Fri"
+        }
+      ],
       "image": "images/events/2026-12-14-chvh-support.png"
     },
     {

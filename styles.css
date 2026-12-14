@@ -192,6 +192,11 @@ th { background: var(--vfw-red); color: #fff; font-family: var(--sans); font-wei
 .event p { margin: 0; }
 .event-img { display: block; margin-top: 12px; max-width: 360px; }
 .event-img img { border: 1px solid var(--border); border-radius: 2px; }
+.event-locs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); margin-top: 12px; }
+.event-loc { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--vfw-gold); padding: 10px 14px; font-family: var(--sans); font-size: 0.95rem; line-height: 1.45; }
+.event-loc strong { display: block; color: var(--vfw-red); }
+.event-loc a { display: block; }
+.event-loc .hours { display: block; margin-top: 4px; color: var(--muted); }
 .no-events { color: var(--muted); font-style: italic; }
 
 /* Resources */

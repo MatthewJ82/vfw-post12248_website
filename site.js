@@ -209,6 +209,16 @@
         '<div><h3>' + esc(e.title) + '</h3>' +
         (meta.length ? '<div class="meta">' + esc(meta.join(' · ')) + '</div>' : '') +
         (e.description ? '<p>' + esc(e.description).replace(/\n/g, '<br>') + '</p>' : '') + // \n in events.json = line break
+        // Optional list of locations: name, address (\n between lines) and hours; the address links to Google Maps.
+        (e.locations && e.locations.length && !limit ? '<div class="event-locs">' + e.locations.map(function (l) {
+          var addr = String(l.address || '');
+          var q = encodeURIComponent(((l.name ? l.name + ', ' : '') + addr).replace(/\n/g, ', '));
+          return '<div class="event-loc">' +
+            (l.name ? '<strong>' + esc(l.name) + '</strong>' : '') +
+            (addr ? '<a href="https://www.google.com/maps/search/?api=1&amp;query=' + q + '" target="_blank" rel="noopener">' + esc(addr).replace(/\n/g, '<br>') + '</a>' : '') +
+            (l.hours ? '<span class="hours">' + esc(l.hours).replace(/\n/g, '<br>') + '</span>' : '') +
+            '</div>';
+        }).join('') + '</div>' : '') +
         // Optional photo or flyer: shown on the Events page only (not the home page box). Click opens full size.
         (e.image && !limit ? '<a class="event-img" href="' + esc(e.image) + '" target="_blank" rel="noopener">' +
           '<img src="' + esc(e.image) + '" alt="' + esc(e.imageAlt || e.title) + '" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></a>' : '') +
