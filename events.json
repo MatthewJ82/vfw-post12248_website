@@ -56,6 +56,21 @@
       "image": "images/events/2026-12-18-wreaths-ride.jpeg"
     },
     {
+      "date": "2026-12-23",
+      "title": "Job Search Help for Veterans",
+      "time": "10:00 AM–2:00 PM",
+      "location": "Calvert Library Prince Frederick, Meeting Room 2",
+      "description": "Maryland Department of Labor Workforce–Veterans Services will meet one-on-one with anyone seeking employment help and information on community services. Focused on veterans, but all job seekers are welcome. Free; register with Calvert Library.\nQuestions or appointments: American Job Center for Southern Maryland, 301-645-8712.",
+      "locations": [
+        {
+          "name": "Calvert Library Prince Frederick",
+          "address": "850 Costley Way\nPrince Frederick, MD 20678",
+          "hours": "Meeting Room 2"
+        }
+      ],
+      "image": "images/events/2026-12-23-veterans-job-help.jpg"
+    },
+    {
       "date": "2027-02-27",
       "endDate": "2027-03-04",
       "title": "2027 VFW Washington Conference",
